@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Turn cost",
+    "description": "Shows each Turn's model cost in CNY beside its token usage and the cumulative session cost beside the session title. Costs are computed from provider-reported token buckets at the official DeepSeek peak/off-peak prices and include subagent sessions the Turn created or resumed; click the amount for the billing period, token buckets, subagents, and price source. Everything runs locally with no data sent and no extra model requests; prices and the holiday calendar are built-in snapshots."
+  }
+}

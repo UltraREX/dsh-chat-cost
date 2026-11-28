@@ -1,0 +1,4 @@
+# Inserts the plugin's Host row; the browser half ships through dsh.client.
+- insert:
+    - id: chat-cost
+      name: 'dsh-chat-cost-cn'

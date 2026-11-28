@@ -1,0 +1,65 @@
+{
+  "name": "dsh-chat-cost-cn",
+  "version": "1.1.0",
+  "description": "Shows the model cost of each Turn and the cumulative session cost in CNY beside token usage in DeepSeek Harness, priced with the official DeepSeek peak/off-peak price list.",
+  "icon": "icon.svg",
+  "license": "MIT",
+  "author": {
+    "name": "UltraREX",
+    "url": "https://github.com/UltraREX"
+  },
+  "homepage": "https://github.com/UltraREX/dsh-chat-cost#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/UltraREX/dsh-chat-cost.git"
+  },
+  "bugs": {
+    "url": "https://github.com/UltraREX/dsh-chat-cost/issues"
+  },
+  "type": "module",
+  "engines": {
+    "dsh": ">=0.2.2-rc.5 <0.3.0"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "cost",
+    "token-usage",
+    "pricing",
+    "billing",
+    "usage"
+  ],
+  "scripts": {
+    "test": "node --test test/",
+    "prepublishOnly": "npm test"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README*.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-chat"
+      ]
+    }
+  }
+}
