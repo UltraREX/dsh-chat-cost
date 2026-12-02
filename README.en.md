@@ -1,5 +1,7 @@
 # Turn cost (dsh-chat-cost)
 
+[![DSH Market](https://raw.githubusercontent.com/2BingLing/dsh-market/master/assets/readme/badge-listed-en.svg)](https://dsh.market/)
+
 Shows the model cost of each completed reply in CNY inside DeepSeek Harness, plus the cumulative session cost beside the session title.
 
 [简体中文](README.md)
@@ -13,7 +15,7 @@ Shows the model cost of each completed reply in CNY inside DeepSeek Harness, plu
 
 ## Installation
 
-Once listed, search for `dsh-chat-cost` (**Turn cost**) in the DSH plugin market; for now install it straight from GitHub:
+Search for `dsh-chat-cost` (**Turn cost**) in the DSH plugin market and install it, or install it straight from GitHub:
 
 ```sh
 dsh plugin --profile web add github:UltraREX/dsh-chat-cost

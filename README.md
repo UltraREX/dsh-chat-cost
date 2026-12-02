@@ -1,5 +1,7 @@
 # 本轮费用（dsh-chat-cost）
 
+[![DSH Market](https://raw.githubusercontent.com/2BingLing/dsh-market/master/assets/readme/badge-listed-zh.svg)](https://dsh.market/)
+
 在 DeepSeek Harness 对话的每条已完成回复下方显示本轮模型费用（人民币），并在会话标题旁显示会话累计总花费。
 
 [English](README.en.md)
@@ -13,7 +15,7 @@
 
 ## 安装
 
-收录后可在 DSH 插件市场中搜索 `dsh-chat-cost`（显示名「本轮费用」）安装；当前可直接从 GitHub 安装：
+在 DSH 插件市场中搜索 `dsh-chat-cost`（显示名「本轮费用」）并安装；也可直接从 GitHub 安装：
 
 ```sh
 dsh plugin --profile web add github:UltraREX/dsh-chat-cost
