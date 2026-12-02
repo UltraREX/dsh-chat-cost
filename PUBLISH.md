@@ -45,7 +45,7 @@ git push -u origin main
 ## 2. 发布前自检
 
 ```sh
-node --test test/          # 34 项应全过
+npm test                   # 34 项应全过
 npm pack --dry-run         # 应包含 10 个文件（多一个 LICENSE）
 ```
 
@@ -119,7 +119,7 @@ https://github.com/2BingLing/dsh-market/issues/new?template=submit_plugin.md
 
 ```sh
 npm version patch   # 或 minor / major
-node --test test/
+npm test
 git push --follow-tags
 npm publish
 ```

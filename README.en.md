@@ -151,7 +151,7 @@ dsh plugin --profile web add /path/to/dsh-chat-cost
 - `test/*.test.mjs` — unit tests.
 
 ```sh
-node --test test/
+npm test
 ```
 
 ## License

@@ -151,7 +151,7 @@ dsh plugin --profile web add /path/to/dsh-chat-cost
 - `test/*.test.mjs` — 单元测试。
 
 ```sh
-node --test test/
+npm test
 ```
 
 ## 许可证
