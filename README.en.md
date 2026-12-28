@@ -56,7 +56,7 @@ Retired model names `deepseek-v4-flash` and `deepseek-v4-flash-vision-exp` are b
 
 - **Peak**: weekdays 9:00–12:00 and 14:00–18:00 Beijing time, excluding Chinese statutory holidays.
 - **Off-peak**: all other times, including weekends and holidays.
-- The 2026 statutory-holiday calendar is built in (source: State Council notice on 2026 holiday arrangements). For years not covered, weekday peak hours bill holidays as peak and the panel says so.
+- The 2026 and 2027 statutory-holiday calendars are built in (sources: State Council notices on [2026](https://www.gov.cn/zhengce/content/202511/content_7047090.htm) and [2027](https://chinajob.mohrss.gov.cn/h5/c/2026-11-09/635850.shtml) holiday arrangements). For years not covered, weekday peak hours bill holidays as peak and the panel says so.
 
 ### Per-Turn billing period
 

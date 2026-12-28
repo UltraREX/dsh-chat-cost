@@ -101,7 +101,7 @@ https://github.com/2BingLing/dsh-market/issues/new?template=submit_plugin.md
 - **GitHub 仓库地址**：https://github.com/UltraREX/dsh-chat-cost
 - **插件类型**：cordis-plugin
 - **一句话简介**：在 DSH 每条已完成回复下方显示本轮人民币费用，并在会话标题旁显示整段会话累计花费；按官方峰谷价与法定节假日计算，包含子智能体费用。
-- **作者自述简介**：[完全本地计算，不发送数据、不产生额外模型请求。支持高峰/空闲价、2026 年法定节假日、子智能体与 fork 会话；点击金额可看计价时段、token 分桶与单价来源。]
+- **作者自述简介**：[完全本地计算，不发送数据、不产生额外模型请求。支持高峰/空闲价、2026、2027 年法定节假日、子智能体与 fork 会话；点击金额可看计价时段、token 分桶与单价来源。]
 - **是否已打 dsh-plugin 相关 topic**：已打 `dsh-plugin`、`deepseek-harness`、`dsh`
 ```
 

@@ -41,9 +41,45 @@ test('weekends and the 2026 statutory holidays are off-peak all day', () => {
   ])
 })
 
+test('2027 statutory holidays and makeup weekends are off-peak all day', () => {
+  const holidays = [
+    '2027-01-01', '2027-01-02', '2027-01-03',
+    '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09',
+    '2027-02-10', '2027-02-11', '2027-02-12', '2027-02-13',
+    '2027-04-03', '2027-04-04', '2027-04-05',
+    '2027-05-01', '2027-05-02', '2027-05-03', '2027-05-04', '2027-05-05',
+    '2027-06-09',
+    '2027-09-15',
+    '2027-10-01', '2027-10-02', '2027-10-03', '2027-10-04', '2027-10-05',
+    '2027-10-06', '2027-10-07',
+  ]
+  assert.deepEqual([...CN_HOLIDAYS[2027]], holidays)
+  for (const holiday of holidays) {
+    const [year, month, day] = holiday.split('-').map(Number)
+    assert.equal(isPeakInstant(beijing(year, month, day, 10, 0)), false, holiday)
+    assert.equal(isPeakInstant(beijing(year, month, day, 15, 0)), false, holiday)
+  }
+  // DeepSeek's weekend rule applies even on official makeup workdays.
+  for (const [month, day] of [[1, 31], [2, 14], [5, 8], [9, 26], [10, 9]]) {
+    assert.equal(isPeakInstant(beijing(2027, month, day, 10, 0)), false)
+  }
+  assert.equal(isPeakInstant(beijing(2027, 1, 4, 10, 0)), true)
+  const period = resolveBillingPeriod(beijing(2027, 1, 1, 9, 0), beijing(2027, 1, 1, 10, 0))
+  assert.deepEqual(period, { peak: false, spans: false, startKnown: true, year: 2027, holidayYearCovered: true })
+})
+
+test('2027 holiday session buckets use off-peak prices', () => {
+  const hour = Math.floor(beijing(2027, 1, 1, 10, 0) / 3600000)
+  const weekdayHour = Math.floor(beijing(2027, 1, 4, 10, 0) / 3600000)
+  const usage = { input: 10000, cacheRead: 0, output: 1000 }
+  const price = at => priceUsageBuckets({ 'deepseek-flash': { [at]: usage } }, undefined).cny
+  assert.equal(price(hour), 0.014)
+  assert.equal(price(weekdayHour), 0.028)
+})
+
 test('an uncovered holiday year still bills weekday peak hours as peak', () => {
-  assert.equal(isPeakInstant(beijing(2027, 4, 5, 10, 0)), true)
-  const period = resolveBillingPeriod(beijing(2027, 4, 5, 10, 0), beijing(2027, 4, 5, 11, 0))
+  assert.equal(isPeakInstant(beijing(2028, 1, 11, 10, 0)), true)
+  const period = resolveBillingPeriod(beijing(2028, 1, 11, 10, 0), beijing(2028, 1, 11, 11, 0))
   assert.equal(period.peak, true)
   assert.equal(period.holidayYearCovered, false)
 })
