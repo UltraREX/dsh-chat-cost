@@ -1,6 +1,6 @@
 {
   "name": "dsh-chat-cost-cn",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Shows the model cost of each Turn and the cumulative session cost in CNY beside token usage in DeepSeek Harness, priced with the official DeepSeek peak/off-peak price list.",
   "icon": "icon.svg",
   "license": "MIT",
